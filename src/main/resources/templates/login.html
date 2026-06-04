@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Car Platform</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8f9fa;color:#202124;line-height:1.6}
+        a{color:#1a73e8;text-decoration:none}
+        .navbar{background:#fff;border-bottom:1px solid #dadce0;padding:0 2rem;position:sticky;top:0;z-index:100;box-shadow:0 1px 2px rgba(60,64,67,.1)}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}
+        .nav-brand{font-size:1.5rem;font-weight:700;color:#1a73e8}
+        .nav-links{display:flex;gap:1.5rem;align-items:center;list-style:none}
+        .nav-links a{color:#5f6368;font-weight:500}
+        .btn-primary{background:#1a73e8;color:#fff!important;padding:.5rem 1.25rem;border-radius:8px}
+        .container{max-width:1200px;margin:0 auto;padding:2rem}
+        .form-container{max-width:400px;margin:2rem auto;background:#fff;padding:2rem;border-radius:12px;box-shadow:0 1px 2px rgba(60,64,67,.1)}
+        .form-group{margin-bottom:1.25rem}
+        .form-group label{display:block;font-weight:500;margin-bottom:.5rem;font-size:.875rem}
+        .form-control{width:100%;padding:.625rem .875rem;border:1px solid #dadce0;border-radius:8px;font-size:.9375rem;font-family:inherit}
+        .form-control:focus{outline:none;border-color:#1a73e8;box-shadow:0 0 0 3px rgba(26,115,232,.1)}
+        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.625rem 1.25rem;border-radius:8px;border:none;font-size:.875rem;font-weight:500;cursor:pointer;text-decoration:none}
+        .btn-primary{background:#1a73e8;color:#fff;width:100%;justify-content:center}
+        .alert{padding:1rem 1.25rem;border-radius:8px;margin-bottom:1rem;font-size:.9375rem}
+        .alert-success{background:#e6f4ea;color:#1e8e3e;border:1px solid #34a853}
+        .alert-danger{background:#fce8e8;color:#c5221f;border:1px solid #ea4335}
+        .footer{text-align:center;padding:2rem;color:#5f6368;font-size:.875rem;border-top:1px solid #dadce0;margin-top:3rem}
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a th:href="@{/}" class="nav-brand">🚗 CarPlatform</a>
+        <ul class="nav-links">
+            <li><a th:href="@{/cars}">Каталог</a></li>
+            <li><a th:href="@{/register}" class="btn-primary">Регистрация</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="form-container">
+        <h1 style="font-size:1.5rem;font-weight:600;margin-bottom:1.5rem;text-align:center">Вход в систему</h1>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="Введите имя пользователя" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Введите пароль" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:.5rem">Войти</button>
+        </form>
+
+        <div style="text-align:center;margin-top:1.5rem;color:#5f6368">
+            Нет аккаунта? <a th:href="@{/register}" style="font-weight:500">Зарегистрироваться</a>
+        </div>
+
+        <div style="text-align:center;margin-top:1rem;padding-top:1rem;border-top:1px solid #dadce0">
+            <small style="color:#5f6368">
+                Тестовые данные:<br>
+                Логин: <strong>ivan_petrov</strong> | Пароль: <strong>password</strong><br>
+                Логин: <strong>maria_sidorova</strong> | Пароль: <strong>password</strong>
+            </small>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© Car Platform — Курсовой проект по Java</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Редактирование' : 'Новое объявление'">Car Platform</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8f9fa;color:#202124;line-height:1.6}
+        a{color:#1a73e8;text-decoration:none}
+        .navbar{background:#fff;border-bottom:1px solid #dadce0;padding:0 2rem;position:sticky;top:0;z-index:100;box-shadow:0 1px 2px rgba(60,64,67,.1)}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}
+        .nav-brand{font-size:1.5rem;font-weight:700;color:#1a73e8}
+        .nav-links{display:flex;gap:1.5rem;align-items:center;list-style:none}
+        .nav-links a{color:#5f6368;font-weight:500}
+        .nav-links a:hover{color:#1a73e8}
+        .btn-outline{background:transparent;border:1px solid #dadce0;color:#5f6368;padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.875rem}
+        .container{max-width:1200px;margin:0 auto;padding:2rem}
+        .form-container{max-width:500px;margin:2rem auto;background:#fff;padding:2rem;border-radius:12px;box-shadow:0 1px 2px rgba(60,64,67,.1)}
+        .form-group{margin-bottom:1.25rem}
+        .form-group label{display:block;font-weight:500;margin-bottom:.5rem;font-size:.875rem}
+        .form-control{width:100%;padding:.625rem .875rem;border:1px solid #dadce0;border-radius:8px;font-size:.9375rem;font-family:inherit}
+        .form-control:focus{outline:none;border-color:#1a73e8;box-shadow:0 0 0 3px rgba(26,115,232,.1)}
+        textarea.form-control{min-height:120px;resize:vertical}
+        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.625rem 1.25rem;border-radius:8px;border:none;font-size:.875rem;font-weight:500;cursor:pointer;text-decoration:none}
+        .btn-primary{background:#1a73e8;color:#fff}
+        .btn-outline{background:transparent;border:1px solid #dadce0;color:#5f6368}
+        .footer{text-align:center;padding:2rem;color:#5f6368;font-size:.875rem;border-top:1px solid #dadce0;margin-top:3rem}
+        .current-image{max-width:100%;border-radius:8px;margin-bottom:1rem}
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a th:href="@{/}" class="nav-brand">🚗 CarPlatform</a>
+        <ul class="nav-links">
+            <li><a th:href="@{/cars}">Каталог</a></li>
+            <li><a th:href="@{/my-cars}">Мои авто</a></li>
+            <li><a th:href="@{/profile}">Профиль</a></li>
+            <li>
+                <form th:action="@{/logout}" method="post" style="display:inline">
+                    <button type="submit" class="btn-outline">Выйти</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="form-container">
+        <h1 style="font-size:1.5rem;font-weight:600;margin-bottom:1.5rem" th:text="${isEdit} ? 'Редактирование объявления' : 'Разместить объявление'">Новое объявление</h1>
+
+        <form th:action="${isEdit} ? @{/cars/edit/{id}(id=${car.id})} : @{/cars/new}" th:object="${car}" method="post" enctype="multipart/form-data">
+
+            <div th:if="${isEdit} and ${car.imageUrl != null}" class="form-group">
+                <label>Текущее фото</label>
+                <img th:src="${car.imageUrl}" class="current-image">
+            </div>
+
+            <div class="form-group">
+                <label for="brand">Марка *</label>
+                <input type="text" id="brand" th:field="*{brand}" class="form-control" placeholder="Например: Toyota" required>
+            </div>
+            <div class="form-group">
+                <label for="model">Модель *</label>
+                <input type="text" id="model" th:field="*{model}" class="form-control" placeholder="Например: Camry" required>
+            </div>
+            <div class="form-group">
+                <label for="productionYear">Год выпуска *</label>
+                <input type="number" id="productionYear" th:field="*{productionYear}" class="form-control" placeholder="2020" min="1900" max="2025" required>
+            </div>
+            <div class="form-group">
+                <label for="price">Цена ($) *</label>
+                <input type="number" id="price" th:field="*{price}" class="form-control" placeholder="15000" min="0" step="100" required>
+            </div>
+            <div class="form-group">
+                <label for="imageFile">Фото автомобиля</label>
+                <input type="file" id="imageFile" th:field="*{imageFile}" class="form-control" accept="image/*">
+                <small style="color:#5f6368;display:block;margin-top:.25rem">Можно загрузить фото с компьютера (JPEG, PNG)</small>
+            </div>
+            <div class="form-group">
+                <label for="description">Описание</label>
+                <textarea id="description" th:field="*{description}" class="form-control" placeholder="Опишите состояние автомобиля..."></textarea>
+            </div>
+            <div style="display:flex;gap:1rem;margin-top:1.5rem">
+                <button type="submit" class="btn btn-primary" style="flex:1">
+                    <span th:text="${isEdit} ? '💾 Сохранить' : '📤 Разместить'">Разместить</span>
+                </button>
+                <a th:href="@{/my-cars}" class="btn btn-outline">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© Car Platform — Курсовой проект по Java</p>
+</footer>
+</body>
+</html>

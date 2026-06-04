@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Car Platform</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8f9fa;color:#202124;line-height:1.6}
+        a{color:#1a73e8;text-decoration:none}
+        .navbar{background:#fff;border-bottom:1px solid #dadce0;padding:0 2rem;position:sticky;top:0;z-index:100;box-shadow:0 1px 2px rgba(60,64,67,.1)}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}
+        .nav-brand{font-size:1.5rem;font-weight:700;color:#1a73e8}
+        .nav-links{display:flex;gap:1.5rem;align-items:center;list-style:none}
+        .nav-links a{color:#5f6368;font-weight:500}
+        .btn-primary{background:#1a73e8;color:#fff!important;padding:.5rem 1.25rem;border-radius:8px}
+        .btn-outline{background:transparent;border:1px solid #dadce0;color:#5f6368;padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.875rem}
+        .container{max-width:1200px;margin:0 auto;padding:2rem}
+        .profile-card{background:#fff;padding:2rem;border-radius:12px;box-shadow:0 1px 2px rgba(60,64,67,.1);max-width:600px}
+        .profile-field{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid #dadce0}
+        .profile-field:last-child{border-bottom:none}
+        .profile-label{color:#5f6368;font-weight:500}
+        .footer{text-align:center;padding:2rem;color:#5f6368;font-size:.875rem;border-top:1px solid #dadce0;margin-top:3rem}
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a th:href="@{/}" class="nav-brand">🚗 CarPlatform</a>
+        <ul class="nav-links">
+            <li><a th:href="@{/cars}">Каталог</a></li>
+            <li><a th:href="@{/cars/new}">+ Объявление</a></li>
+            <li><a th:href="@{/my-cars}">Мои авто</a></li>
+            <li><a th:href="@{/profile}">Профиль</a></li>
+            <li>
+                <form th:action="@{/logout}" method="post" style="display:inline">
+                    <button type="submit" class="btn-outline">Выйти</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 style="font-size:2rem;font-weight:600;margin-bottom:1.5rem">Личный кабинет</h1>
+
+    <div class="profile-card">
+        <div class="profile-field">
+            <span class="profile-label">Имя пользователя</span>
+            <span th:text="${user.username}">ivan_petrov</span>
+        </div>
+        <div class="profile-field">
+            <span class="profile-label">Email</span>
+            <span th:text="${user.email}">ivan@mail.ru</span>
+        </div>
+        <div class="profile-field">
+            <span class="profile-label">Телефон</span>
+            <span th:text="${user.phone}">+7-916-123-45-67</span>
+        </div>
+        <div class="profile-field">
+            <span class="profile-label">Роль</span>
+            <span th:text="${user.role.name() == 'ROLE_ADMIN'} ? 'Администратор' : 'Пользователь'">Пользователь</span>
+        </div>
+        <div class="profile-field">
+            <span class="profile-label">Активных объявлений</span>
+            <span th:text="${#lists.size(user.cars.?[sold == false])}">3</span>
+        </div>
+        <div class="profile-field">
+            <span class="profile-label">Всего объявлений</span>
+            <span th:text="${#lists.size(user.cars)}">4</span>
+        </div>
+    </div>
+
+    <div style="margin-top:1.5rem">
+        <a th:href="@{/my-cars}" class="btn-primary" style="display:inline-block;text-decoration:none">Управлять объявлениями</a>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© Car Platform — Курсовой проект по Java</p>
+</footer>
+</body>
+</html>

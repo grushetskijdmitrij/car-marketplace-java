@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — Пользователи</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8f9fa;color:#202124;line-height:1.6}
+        a{color:#1a73e8;text-decoration:none}
+        .navbar{background:#fff;border-bottom:1px solid #dadce0;padding:0 2rem;position:sticky;top:0;z-index:100;box-shadow:0 1px 2px rgba(60,64,67,.1)}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}
+        .nav-brand{font-size:1.5rem;font-weight:700;color:#1a73e8}
+        .nav-links{display:flex;gap:1.5rem;align-items:center;list-style:none}
+        .nav-links a{color:#5f6368;font-weight:500}
+        .btn-primary{background:#1a73e8;color:#fff!important;padding:.5rem 1.25rem;border-radius:8px}
+        .btn-danger{background:#ea4335;color:#fff!important;padding:.5rem 1.25rem;border-radius:8px}
+        .btn-outline{background:transparent;border:1px solid #dadce0;color:#5f6368;padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.875rem}
+        .container{max-width:1200px;margin:0 auto;padding:2rem}
+        .table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(60,64,67,.1)}
+        .table th,.table td{padding:1rem;text-align:left;border-bottom:1px solid #dadce0}
+        .table th{background:#f8f9fa;font-weight:600;font-size:.812rem;text-transform:uppercase;letter-spacing:.05em;color:#5f6368}
+        .table tr:hover{background:#f8f9fa}
+        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.375rem .75rem;border-radius:8px;border:none;font-size:.812rem;font-weight:500;cursor:pointer;text-decoration:none}
+        .btn-danger{background:#ea4335;color:#fff}
+        .badge{display:inline-flex;padding:.25rem .75rem;border-radius:999px;font-size:.75rem;font-weight:600}
+        .badge-admin{background:#e8eaf6;color:#3f51b5}
+        .badge-user{background:#e6f4ea;color:#1e8e3e}
+        .footer{text-align:center;padding:2rem;color:#5f6368;font-size:.875rem;border-top:1px solid #dadce0;margin-top:3rem}
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a th:href="@{/}" class="nav-brand">🚗 CarPlatform</a>
+        <ul class="nav-links">
+            <li><a th:href="@{/admin/users}">Пользователи</a></li>
+            <li><a th:href="@{/admin/cars}">Все авто</a></li>
+            <li><a th:href="@{/}">На сайт</a></li>
+            <li>
+                <form th:action="@{/logout}" method="post" style="display:inline">
+                    <button type="submit" class="btn-outline">Выйти</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 style="font-size:2rem;font-weight:600;margin-bottom:1.5rem">Пользователи системы</h1>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Имя</th>
+            <th>Email</th>
+            <th>Телефон</th>
+            <th>Роль</th>
+            <th>Объявлений</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}">1</td>
+            <td th:text="${user.username}">ivan</td>
+            <td th:text="${user.email}">ivan@tut.by</td>
+            <td th:text="${user.phone}">+375-29-123-45-67</td>
+            <td>
+                <span class="badge badge-admin" th:if="${user.role.name() == 'ROLE_ADMIN'}">АДМИН</span>
+                <span class="badge badge-user" th:if="${user.role.name() == 'ROLE_USER'}">ПОЛЬЗОВАТЕЛЬ</span>
+            </td>
+            <td th:text="${#lists.size(user.cars)}">3</td>
+            <td>
+                <form th:action="@{/admin/users/delete/{id}(id=${user.id})}" method="post" style="display:inline" onsubmit="return confirm('Удалить пользователя?')">
+                    <button type="submit" class="btn btn-danger">🗑 Удалить</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer class="footer">
+    <p>© Car Platform — Курсовой проект по Java</p>
+</footer>
+</body>
+</html>
